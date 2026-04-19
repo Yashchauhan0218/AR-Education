@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR EduViewer | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Model Viewer -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dark-theme app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar glass-panel" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-icon"><i data-lucide="layers"></i></div>
+            <h2 class="sidebar-text">AR EduViewer</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-view="home">
+                <i data-lucide="grid"></i> <span class="sidebar-text">All Courses</span>
+            </a>
+            <a href="#" class="nav-item" data-view="bookmarks">
+                <i data-lucide="bookmark"></i> <span class="sidebar-text">Bookmarks</span>
+            </a>
+            <a href="#" class="nav-item" id="adminPreloadBtn">
+                <i data-lucide="database"></i> <span class="sidebar-text">Preload Data</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer border-t">
+            <div class="user-profile">
+                <div class="avatar" id="userAvatar">U</div>
+                <div class="user-info sidebar-text">
+                    <p class="name" id="userName">User Name</p>
+                    <p class="role">Student</p>
+                </div>
+            </div>
+            <button class="btn-text text-danger mt-3" id="logoutBtn">
+                <i data-lucide="log-out"></i> <span class="sidebar-text">Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Decor -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2" style="top:auto; bottom: -100px; right: -100px;"></div>
+
+        <header class="topbar glass-panel z-10 relative border-b">
+            <div class="left-section">
+                <button class="icon-btn" id="sidebarToggle" title="Toggle Sidebar">
+                    <i data-lucide="menu"></i>
+                </button>
+                <h1 id="pageTitle">Explore Courses</h1>
+            </div>
+            <div class="search-bar">
+                <i data-lucide="search"></i>
+                <input type="text" id="searchInput" placeholder="Search physics, biology...">
+            </div>
+        </header>
+
+        <div class="content-area relative z-10">
+            <!-- Welcome Banner (Persistent) -->
+            <div class="welcome-banner glass-panel">
+                <div class="welcome-content">
+                    <h1>Welcome back, <span id="welcomeName">Explorer</span>!</h1>
+                    <p>Continue your journey through the immersive world of 3D education.</p>
+                    <div class="welcome-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">12</span>
+                            <span class="stat-label">Courses</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-value">5</span>
+                            <span class="stat-label">AR Models</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="welcome-visual">
+                    <i data-lucide="sparkles"></i>
+                </div>
+            </div>
+
+            <!-- Courses Grid Container -->
+            <div id="courseContainer" class="courses-grid-wrapper">
+                <!-- Courses injected here -->
+                <div class="loader-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; width: 100%;">
+                    <div class="shimmer" style="height: 300px; border-radius: 20px;"></div>
+                    <div class="shimmer" style="height: 300px; border-radius: 20px;"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- AR Viewer Modal -->
+    <div class="modal hidden" id="arModal">
+        <div class="modal-backdrop pointer-events-auto" id="closeModalArea"></div>
+        <div class="modal-content glass-panel ar-modal-layout">
+            <button class="modal-close" id="closeModalBtn"><i data-lucide="x"></i></button>
+            
+            <div class="ar-viewer-container bg-darker">
+                <!-- model-viewer element will be injected here by ar.js -->
+                <div id="modelViewerWrapper" class="w-full h-full relative"></div>
+            </div>
+            
+            <div class="ar-details p-6">
+                <span class="badge" id="modalCategory">Category</span>
+                <h2 id="modalTitle" class="mt-2 mb-4 text-2xl font-bold">Course Title</h2>
+                <p id="modalDesc" class="text-sm text-gray-light mb-6">Course Description...</p>
+                
+                <h3 class="font-semibold mb-3">Interactions</h3>
+                <ul class="interaction-list text-sm text-gray-light">
+                    <li><i data-lucide="mouse-pointer-2" class="text-primary"></i> <strong>Rotate:</strong> Click & Drag</li>
+                    <li><i data-lucide="zoom-in" class="text-secondary"></i> <strong>Zoom:</strong> Scroll</li>
+                    <li><i data-lucide="smartphone" class="text-green"></i> <strong>AR Mode:</strong> Tap AR button on mobile</li>
+                </ul>
+
+                <button class="btn btn-outline w-full mt-6" id="modalBookmarkBtn">
+                    <i data-lucide="bookmark"></i> <span>Add to Favorites</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/ar.js"></script>
+    <script src="js/app.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

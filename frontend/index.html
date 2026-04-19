@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR EduViewer | Experience AR Learning</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Model Viewer -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dark-theme landing-page">
+
+    <!-- Background Decor -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- 1. Navbar -->
+    <nav class="navbar glass-panel">
+        <div class="nav-brand">
+            <i class="fa-solid fa-box brand-icon"></i>
+            <span>AR EduViewer</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#demo">Demo</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+        <div class="nav-cta">
+            <a href="login.html" class="btn btn-primary btn-sm">Explore Platform</a>
+        </div>
+    </nav>
+
+    <!-- 2. Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content reveal">
+            <h1 class="hero-title">Experience Learning in <span class="text-gradient">Augmented Reality</span></h1>
+            <p class="hero-subtitle">Explore 3D models of complex science concepts in an interactive way. Transform how you learn with immersive visualization.</p>
+            <div class="hero-buttons">
+                <a href="#demo" class="btn btn-primary">Try Demo <i class="fa-solid fa-play"></i></a>
+                <a href="login.html" class="btn btn-secondary glass-btn">View Courses</a>
+            </div>
+        </div>
+        <div class="hero-model reveal right">
+            <!-- Decorative interactive block in hero -->
+            <model-viewer 
+                src="https://modelviewer.dev/shared-assets/models/Astronaut.glb" 
+                auto-rotate 
+                camera-controls 
+                disable-zoom
+                shadow-intensity="1"
+                class="hero-3d">
+            </model-viewer>
+        </div>
+    </section>
+
+    <!-- 3. Features Section -->
+    <section id="features" class="features-section">
+        <div class="section-header reveal">
+            <h2>Why Choose AR EduViewer?</h2>
+            <p>Elevate the educational experience with cutting-edge tools.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card glass-panel reveal">
+                <div class="feature-icon"><i class="fa-solid fa-cube fa-xl"></i></div>
+                <h3>Interactive 3D Models</h3>
+                <p>Examine highly detailed models from every angle to understand complex structures.</p>
+            </div>
+            <div class="feature-card glass-panel reveal" style="transition-delay: 100ms;">
+                <div class="feature-icon"><i class="fa-solid fa-vr-cardboard fa-xl"></i></div>
+                <h3>AR-Based Learning</h3>
+                <p>Project virtual objects into the real world using augmented reality capabilities.</p>
+            </div>
+            <div class="feature-card glass-panel reveal" style="transition-delay: 200ms;">
+                <div class="feature-icon"><i class="fa-solid fa-compass fa-xl"></i></div>
+                <h3>Easy Navigation</h3>
+                <p>An intuitive interface designed for students and educators alike.</p>
+            </div>
+            <div class="feature-card glass-panel reveal" style="transition-delay: 300ms;">
+                <div class="feature-icon"><i class="fa-solid fa-book-open fa-xl"></i></div>
+                <h3>Multi-Subject Content</h3>
+                <p>Rich libraries covering Biology, Physics, Astronomy, and more.</p>
+            </div>
+            <div class="feature-card glass-panel reveal" style="transition-delay: 400ms;">
+                <div class="feature-icon"><i class="fa-solid fa-mobile-screen-button fa-xl"></i></div>
+                <h3>Mobile Friendly</h3>
+                <p>Fully responsive design tailored for smartphones, tablets, and desktops.</p>
+            </div>
+            <div class="feature-card glass-panel reveal" style="transition-delay: 500ms;">
+                <div class="feature-icon"><i class="fa-solid fa-bolt fa-xl"></i></div>
+                <h3>Real-Time Interaction</h3>
+                <p>Lag-free rotation, zoom, and animations for a seamless learning flow.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Demo Section -->
+    <section id="demo" class="demo-section">
+        <div class="section-header reveal">
+            <h2>Interactive Demos</h2>
+            <p>Try out these 3D models right now directly from your browser.</p>
+        </div>
+        <div class="demo-grid">
+            <!-- Demo 1: Robotics -->
+            <div class="demo-card glass-panel reveal">
+                <div class="model-container">
+                    <model-viewer 
+                        src="https://modelviewer.dev/shared-assets/models/RobotExpressive.glb" 
+                        alt="Robot Model" 
+                        auto-rotate 
+                        camera-controls 
+                        shadow-intensity="1">
+                    </model-viewer>
+                </div>
+                <div class="demo-info">
+                    <h3>Robotics & Engineering</h3>
+                    <p>Learn the anatomy of an expressive robot. Rotate and zoom to see the joints and animations.</p>
+                </div>
+            </div>
+            
+            <!-- Demo 2: Materials -->
+            <div class="demo-card glass-panel reveal" style="transition-delay: 200ms;">
+                <div class="model-container">
+                    <model-viewer 
+                        src="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/DamagedHelmet/glTF/DamagedHelmet.gltf" 
+                        alt="Damaged Helmet" 
+                        auto-rotate 
+                        camera-controls 
+                        shadow-intensity="1">
+                    </model-viewer>
+                </div>
+                <div class="demo-info">
+                    <h3>Material Science</h3>
+                    <p>Observe high-fidelity rendering of complex textures and lighting effects on various surfaces.</p>
+                </div>
+            </div>
+ 
+            <!-- Demo 3: Biology -->
+            <div class="demo-card glass-panel reveal" style="transition-delay: 400ms;">
+                <div class="model-container">
+                    <model-viewer 
+                        src="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/BrainStem/glTF-Binary/BrainStem.glb" 
+                        alt="Brain Stem Model" 
+                        auto-rotate 
+                        camera-controls 
+                        shadow-intensity="1">
+                    </model-viewer>
+                </div>
+                <div class="demo-info">
+                    <h3>Biological Structures</h3>
+                    <p>Examine the intricate layers of the human brainstem interactively.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. How It Works -->
+    <section id="how-it-works" class="steps-section">
+        <div class="section-header reveal">
+            <h2>How It Works</h2>
+            <p>From choosing a subject to experiencing it in your room.</p>
+        </div>
+        <div class="steps-container">
+            <div class="step reveal">
+                <div class="step-number">1</div>
+                <h4>Select a Course</h4>
+                <p>Browse our extensive library to find the perfect topic.</p>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step reveal" style="transition-delay: 200ms;">
+                <div class="step-number">2</div>
+                <h4>View 3D Model</h4>
+                <p>Interact with the high-fidelity 3D representation online.</p>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step reveal" style="transition-delay: 400ms;">
+                <div class="step-number">3</div>
+                <h4>Enable AR Mode</h4>
+                <p>Scan a QR or tap the AR button on a compatible device.</p>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step reveal" style="transition-delay: 600ms;">
+                <div class="step-number">4</div>
+                <h4>Learn Interactively</h4>
+                <p>Place the object in your environment and study.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. About Section -->
+    <section id="about" class="about-section glass-panel reveal">
+        <div class="about-content">
+            <h2>About The Project</h2>
+            <p>
+                The <strong>AR-Based Educational Content Viewer</strong> was developed to bridge the gap between traditional textbooks and modern experiential learning.
+                <br><br>
+                By integrating Augmented Reality directly into the browser using WebXR and `&lt;model-viewer&gt;`, we eliminate the need for dedicated apps.
+                Our mission is to make advanced conceptual learning accessible, interactive, and fun for everyone.
+            </p><br><br>
+            <a href="login.html" class="btn btn-primary mt-4">Join the Platform</a>
+        </div>
+        <div class="about-visual">
+            <i class="fa-solid fa-graduation-cap huge-icon"></i>
+        </div>
+    </section>
+
+    <!-- 7. Footer -->
+    <footer class="glass-panel text-center">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <i class="fa-solid fa-box"></i> AR EduViewer
+            </div>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#demo">Demo</a>
+                <a href="login.html">Sign Up</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AR EduViewer. Developed by Yash Chauhan.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/landing.js"></script>
+</body>
+</html>
